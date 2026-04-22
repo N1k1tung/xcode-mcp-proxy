@@ -128,10 +128,6 @@ func (b *Broker) logf(format string, args ...any) {
 	log.Printf("[xcode-mcp-broker] "+format, args...)
 }
 
-func (b *Broker) logFrameHeaders(source string, frame *rawFrame) {
-	b.logf("%s frame mode=%s headers=%q", source, frame.mode, frame.headers)
-}
-
 func (m frameMode) String() string {
 	switch m {
 	case frameModeJSONLine:
@@ -606,7 +602,6 @@ func (b *Broker) readUpstream() {
 			}
 			return
 		}
-		b.logFrameHeaders("upstream", frame)
 
 		msg, err := parseFramedMessage(frame)
 		if err != nil {
@@ -782,7 +777,6 @@ func (b *Broker) serveClient(c *client) {
 			}
 			return
 		}
-		b.logFrameHeaders("client", frame)
 
 		msg, err := parseFramedMessage(frame)
 		if err != nil {
